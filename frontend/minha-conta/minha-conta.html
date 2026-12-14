@@ -85,6 +85,7 @@
                 <!-- Opções da conta -->
                 <div class="opcoes-conta">
 
+                    <button type="button" id="btnEditarDados" class="opcao-conta"><span>Editar meus dados</span><span>&#8250;</span></button>
                     <!-- Alteração de senha -->
                     <button type="button"
                             id="btnAlterarSenha"
@@ -156,5 +157,26 @@
       </section>
     </div>
 
+    <div id="modalDados" class="modal-senha" hidden>
+      <section class="painel-senha" role="dialog" aria-modal="true" aria-labelledby="tituloDados">
+        <h2 id="tituloDados">Editar meus dados</h2>
+        <p>Atualize suas informações pessoais.</p>
+        <form id="formDados">
+          <div id="camposDados">
+            <label for="perfilNome">Nome</label><input id="perfilNome" maxlength="100" autocomplete="name" required>
+            <label for="perfilEmail">E-mail</label><input id="perfilEmail" type="email" maxlength="100" autocomplete="email" required>
+            <label for="perfilTelefone">Telefone</label><input id="perfilTelefone" type="tel" maxlength="20" autocomplete="tel">
+            <label for="perfilSenha">Senha atual</label><input id="perfilSenha" type="password" autocomplete="current-password" required>
+          </div>
+          <div id="camposCodigo" hidden>
+            <p id="destinoCodigo"></p><label for="perfilCodigo">Código de confirmação</label><input id="perfilCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled>
+            <p>O código é válido por 10 minutos.</p>
+            <button type="button" id="voltarDados" class="link-dados">Voltar ou solicitar outro código</button>
+          </div>
+          <p id="erroDados" class="erro-senha" role="alert"></p>
+          <div class="acoes-senha"><button type="button" id="cancelarDados">Cancelar</button><button type="submit" id="salvarDados">Salvar dados</button></div>
+        </form>
+      </section>
+    </div>
 </body>
 </html>

@@ -594,13 +594,15 @@ main {
 }
 
 /* Formulário */
-.modal-senha #formSenha {
+.modal-senha #formSenha,
+#modalDados #formDados {
     display: grid;
     gap: 11px;
 }
 
 /* Labels */
-.modal-senha #formSenha label {
+.modal-senha #formSenha label,
+#modalDados #formDados label {
     margin-top: 5px;
 
     color: var(--chocolate);
@@ -609,7 +611,8 @@ main {
 }
 
 /* Campos de senha com efeito afundado */
-.modal-senha #formSenha input {
+.modal-senha #formSenha input,
+#modalDados #formDados input {
     width: 100%;
     min-height: 50px;
 
@@ -631,7 +634,8 @@ main {
 }
 
 /* Campo selecionado */
-.modal-senha #formSenha input:focus {
+.modal-senha #formSenha input:focus,
+#modalDados #formDados input:focus {
     box-shadow:
         var(--afundado),
         0 0 0 2px rgba(154, 79, 14, 0.35);
@@ -750,3 +754,14 @@ main {
         font-size: 14px;
     }
 }
+
+/* Formulário exclusivo de edição de dados */
+#modalDados [hidden] { display:none !important; }
+#camposDados, #camposCodigo { display:grid; gap:8px; }
+#perfilCodigo { text-align:center; letter-spacing:.4em; font-size:24px; }
+#modalDados .link-dados { background:none; border:0; color:var(--chocolate); font:inherit; text-decoration:underline; cursor:pointer; }
+
+/* Ajustes exclusivos da confirmação de novo e-mail */
+#modalDados #formDados #perfilCodigo { text-align: center; letter-spacing: .4em; font-size: 24px; }
+#modalDados #camposDados, #modalDados #camposCodigo { gap: 9px; }
+#modalDados #formDados input { min-width: 0; box-sizing: border-box; }

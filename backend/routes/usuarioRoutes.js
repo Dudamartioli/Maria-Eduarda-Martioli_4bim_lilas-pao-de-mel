@@ -24,5 +24,10 @@ router.post("/alterar-senha", verificarAutenticacao, usuarioController.alterarSe
 // Rota para sair da conta
 router.post("/logout", usuarioController.logout);
 
+const perfil = require("../controllers/perfilController");
+router.get("/perfil", verificarAutenticacao, perfil.consultar);
+router.post("/perfil", verificarAutenticacao, perfil.editar);
+router.post("/perfil/confirmar", verificarAutenticacao, perfil.confirmar);
+
 // Exporta as rotas
 module.exports = router;

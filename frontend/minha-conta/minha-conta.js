@@ -13,6 +13,7 @@ window.onload = function() {
 
     // Configura os botões da página
     configurarBotoes();
+    configurarPerfil();
 };
 
 // ==========================================
@@ -228,4 +229,40 @@ async function salvarNovaSenha(evento) {
     } finally {
         botao.disabled = false;
     }
+}
+
+function configurarPerfil() {
+    const el = id => document.getElementById(id);
+    const modal=el("modalDados"), form=el("formDados"), salvar=el("salvarDados"), erro=el("erroDados");
+    let confirmando=false, ocupado=false;
+    const campos=["perfilNome","perfilEmail","perfilTelefone","perfilSenha"];
+    function etapa(codigo) {
+        confirmando=codigo;
+        el("camposDados").hidden=codigo; el("camposCodigo").hidden=!codigo;
+        campos.forEach(id=>el(id).disabled=codigo);
+        el("perfilCodigo").disabled=!codigo; el("perfilCodigo").required=codigo;
+        el("perfilCodigo").value=""; el("perfilSenha").value="";
+        salvar.textContent=codigo?"Confirmar alteração":"Salvar dados";
+    }
+    async function api(caminho,body) {
+        const r=await fetch(URL_API+"/usuario/perfil"+caminho,{credentials:"include",...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
+        const d=await r.json(); if(!r.ok||!d.sucesso) throw new Error(d.mensagem||"Não foi possível concluir a operação."); return d;
+    }
+    el("btnEditarDados").onclick=async()=>{
+        if(ocupado)return; ocupado=true; salvar.disabled=true; form.reset(); etapa(false); erro.textContent=""; modal.hidden=false;
+        try {const {usuario}=await api(""); el("perfilNome").value=usuario.nome;el("perfilEmail").value=usuario.email;el("perfilTelefone").value=usuario.telefone||"";el("perfilNome").focus();}
+        catch(e){erro.textContent=e.message;}
+        finally{ocupado=false;salvar.disabled=false;}
+    };
+    el("cancelarDados").onclick=()=>{if(!ocupado){modal.hidden=true;form.reset();el("btnEditarDados").focus();}};
+    el("voltarDados").onclick=()=>{if(!ocupado){etapa(false);erro.textContent="";el("perfilSenha").focus();}};
+    modal.addEventListener("keydown",e=>{if(e.key==="Escape")el("cancelarDados").click();});
+    form.addEventListener("submit",async e=>{
+        e.preventDefault();if(ocupado)return;ocupado=true;salvar.disabled=true;erro.textContent="";
+        try {
+            const d=confirmando?await api("/confirmar",{codigo:el("perfilCodigo").value}):await api("",{nome:el("perfilNome").value,email:el("perfilEmail").value,telefone:el("perfilTelefone").value,senhaAtual:el("perfilSenha").value});
+            if(d.confirmacao){etapa(true);el("destinoCodigo").textContent="Enviamos um código para "+d.email;el("perfilCodigo").focus();return;}
+            el("nomeUsuario").textContent=d.usuario.nome;el("emailUsuario").textContent=d.usuario.email;modal.hidden=true;form.reset();el("btnEditarDados").focus();
+        } catch(e){erro.textContent=e.message;} finally{ocupado=false;salvar.disabled=false;}
+    });
 }

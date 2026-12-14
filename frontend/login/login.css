@@ -714,3 +714,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .cartaoLogin .aviso-admin .botao-admin { transition: none; }
 }
+
+/* Confirmação de cadastro — identidade visual Lila's */
+.cartaoLogin form[hidden] { display: none !important; }
+.etapaCodigo { text-align: center; margin: 12px 0 5px; overflow-wrap: anywhere; }
+.iconeCodigo { display: grid; place-items: center; width: 65px; height: 65px; margin: 0 auto 14px; border-radius: 22px; background: var(--base); color: var(--chocolate); box-shadow: var(--afundado); font-size: 36px; }
+.cartaoLogin #codigoCadastro { text-align: center; font-size: 27px; font-weight: 600; letter-spacing: .38em; padding: 0 8px 0 18px; height: 62px; }
+.cartaoLogin .validadeCodigo { text-align: center; margin: 10px 0 0; }
+.cartaoLogin button.acaoCodigo { background: transparent; color: var(--chocolate); box-shadow: none; min-height: 30px; margin-top: 8px; padding: 5px 8px; font-size: 13px; }
+.cartaoLogin button.acaoCodigo:hover { color: var(--doce-de-leite); text-decoration: underline; transform: none; }
+.cartaoLogin button:disabled { opacity: .6; cursor: not-allowed; transform: none; }

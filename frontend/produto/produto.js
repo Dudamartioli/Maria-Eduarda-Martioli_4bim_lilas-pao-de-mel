@@ -347,18 +347,18 @@ document.getElementById("imagemAnterior").onclick = imagemAnterior;
 function adicionarAoCarrinho() {
     const idProduto = Number(document.getElementById("selectSabor").value);
     const quantidade = Number(document.getElementById("quantidadeProduto").value);
-    if (!idProduto) { LilaAvisos.alerta("Escolha um sabor antes de continuar."); return; }
+    if (!idProduto) { LilaAvisos.toast("Selecione um dos sabores disponíveis antes de adicionar ao carrinho.", "Ops! Falta escolher o sabor"); return; }
     if (!Number.isSafeInteger(quantidade) || quantidade < 1 || quantidade > 999) {
-        LilaAvisos.alerta("Informe uma quantidade entre 1 e 999."); return;
+        LilaAvisos.toast("Informe uma quantidade entre 1 e 999 para continuar.", "Confira a quantidade"); return;
     }
     const produto = produtosDoTipo.find(p => Number(p.id_produto) === idProduto);
-    if (!produto || produto.disponivel === false) { LilaAvisos.alerta("Produto indisponível."); return; }
+    if (!produto || produto.disponivel === false) { LilaAvisos.toast("Este produto não está disponível no momento. Escolha outra opção.", "Produto indisponível"); return; }
     try {
         LilaCarrinho.adicionar(idProduto, quantidade);
         // Produto já foi adicionado com sucesso.
         // Mostra a janela personalizada.
         mostrarConfirmacaoCarrinho();
-    } catch (erro) { LilaAvisos.alerta(erro.message); }
+    } catch (erro) { LilaAvisos.toast(erro.message || "Não foi possível adicionar ao carrinho.", "Não foi possível adicionar"); }
 }
 document.getElementById("btnAdicionarCarrinho").onclick = adicionarAoCarrinho;
 

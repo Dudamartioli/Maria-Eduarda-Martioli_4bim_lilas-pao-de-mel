@@ -29,9 +29,9 @@
             alt="Logo da Lila's Pão de Mel"
             class="logoLogin">
 
-            <h2>Crie sua conta!</h2>
+            <h2 id="tituloCadastro">Crie sua conta!</h2>
 
-            <p>Cadastre-se para aproveitar nossos doces.</p>
+            <p id="subtituloCadastro">Cadastre-se para aproveitar nossos doces.</p>
 
             <!-- Formulário de cadastro -->
             <form id="formCadastro">
@@ -75,13 +75,27 @@
                        required>
 
                 <button type="submit">
-                    Criar minha conta
+                    Enviar código de confirmação
                 </button>
 
             </form>
 
+            <form id="formConfirmacao" hidden>
+                <div class="etapaCodigo">
+                    <div class="iconeCodigo" aria-hidden="true">✉</div>
+                    <p>Enviamos um código para <strong id="emailConfirmacao"></strong>.</p>
+                    <p>Confira também a caixa de spam.</p>
+                </div>
+                <label for="codigoCadastro">Código de confirmação</label>
+                <input id="codigoCadastro" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+                <p class="validadeCodigo">O código é válido por 10 minutos.</p>
+                <button type="submit">Confirmar e criar minha conta</button>
+                <button type="button" id="reenviarCodigo" class="acaoCodigo">Reenviar código</button>
+                <button type="button" id="voltarCadastro" class="acaoCodigo">Voltar e corrigir os dados</button>
+            </form>
+
             <!-- Mensagem de retorno -->
-            <p id="mensagem"></p>
+            <p id="mensagem" role="status" aria-live="polite"></p>
 
             <p>
                 Já possui uma conta?

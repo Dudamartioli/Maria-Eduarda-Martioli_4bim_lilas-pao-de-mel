@@ -10,6 +10,8 @@ const verificarAutenticacao = require("../middlewares/autenticacao");
 
 // Rota para cadastrar clientes
 router.post("/cadastrar", usuarioController.cadastrar);
+router.post("/confirmar-cadastro", usuarioController.confirmarCadastro);
+router.post("/reenviar-codigo", usuarioController.reenviarCodigo);
 
 // Rota para realizar login
 router.post("/login", usuarioController.login);

@@ -16,79 +16,76 @@ const formCadastro = document.getElementById("formCadastro");
 
 // Verifica se estamos na tela de cadastro
 if (formCadastro) {
-
-    formCadastro.onsubmit = async function(event) {
-
-        // Impede o recarregamento da página
+    const formConfirmacao = document.getElementById("formConfirmacao");
+    const mensagem = document.getElementById("mensagem");
+    const codigo = document.getElementById("codigoCadastro");
+    const reenviar = document.getElementById("reenviarCodigo");
+    const voltar = document.getElementById("voltarCadastro");
+    const titulo = document.getElementById("tituloCadastro");
+    const subtitulo = document.getElementById("subtituloCadastro");
+    let id = null, timer = null, ocupado = false;
+    async function enviar(rota, corpo) {
+        const r = await fetch(URL_API + "/usuario/" + rota, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(corpo) });
+        const d = await r.json();
+        if (!r.ok || !d.sucesso) throw new Error(d.mensagem || "Não foi possível concluir a operação.");
+        return d;
+    }
+    function contagem() {
+        clearInterval(timer);
+        const fim = Date.now() + 60000;
+        const atualizar = () => {
+            const segundos = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+            reenviar.disabled = segundos > 0 || ocupado;
+            reenviar.textContent = segundos ? `Reenviar código em ${segundos}s` : "Reenviar código";
+            if (!segundos) clearInterval(timer);
+        };
+        atualizar(); timer = setInterval(atualizar, 1000);
+    }
+    async function executar(botao, acao) {
+        if (ocupado) return;
+        ocupado = true; botao.disabled = true; voltar.disabled = true;
+        try { await acao(); }
+        catch (erro) { mensagem.textContent = erro instanceof TypeError ? "Erro ao conectar ao servidor." : erro.message; }
+        finally { ocupado = false; botao.disabled = false; voltar.disabled = false; }
+    }
+    formCadastro.onsubmit = async (event) => {
         event.preventDefault();
-
-        // Recebe os dados preenchidos
-        const nome = document.getElementById("nome").value;
-        const email = document.getElementById("email").value;
-        const telefone = document.getElementById("telefone").value;
-        const senha = document.getElementById("senha").value;
-        const confirmarSenha = document.getElementById("confirmarSenha").value;
-
-        // Local onde aparecerão as mensagens
-        const mensagem = document.getElementById("mensagem");
-
-        // Verifica se as senhas são iguais
-        if (senha !== confirmarSenha) {
-
-            mensagem.textContent = "As senhas não são iguais.";
-            return;
-        }
-
-        try {
-
-            // Envia o cadastro para o backend
-            const resposta = await fetch(URL_API + "/usuario/cadastrar", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    nome: nome,
-                    email: email,
-                    telefone: telefone,
-                    senha: senha
-                })
-            });
-
-            // Recebe o resultado
-            const dados = await resposta.json();
-
-            // Verifica se cadastrou corretamente
-            if (resposta.ok && dados.sucesso) {
-
-                mensagem.textContent = dados.mensagem;
-
-                // Limpa os campos
-                formCadastro.reset();
-
-                // Abre a página de login
-                setTimeout(function() {
-
-                    window.location.href = "login.html";
-
-                }, 1500);
-
-            } else {
-
-                mensagem.textContent = dados.mensagem;
-            }
-
-        } catch (erro) {
-
-            mensagem.textContent = "Erro ao conectar ao servidor.";
-            console.log("Erro no cadastro:", erro);
-        }
+        const dados = Object.fromEntries(["nome","email","telefone","senha"].map(c => [c,document.getElementById(c).value]));
+        if (dados.senha !== document.getElementById("confirmarSenha").value) { mensagem.textContent = "As senhas não são iguais."; return; }
+        await executar(formCadastro.querySelector("button"), async () => {
+            mensagem.textContent = "Enviando código...";
+            const d = await enviar("cadastrar", dados);
+            id = d.id; document.getElementById("emailConfirmacao").textContent = d.email;
+            formCadastro.hidden = true; formConfirmacao.hidden = false;
+            titulo.textContent = "Confirme seu e-mail!"; subtitulo.textContent = "Falta só um passinho para criar sua conta.";
+            mensagem.textContent = ""; codigo.value = ""; codigo.focus(); contagem();
+        });
+    };
+    codigo.oninput = () => { codigo.value = codigo.value.replace(/[^0-9]/g, "").slice(0,6); };
+    formConfirmacao.onsubmit = async event => {
+        event.preventDefault();
+        await executar(formConfirmacao.querySelector('[type="submit"]'), async () => {
+            mensagem.textContent = "Confirmando código...";
+            const d = await enviar("confirmar-cadastro", { id, codigo: codigo.value });
+            clearInterval(timer); id = null; formCadastro.reset(); formConfirmacao.hidden = true;
+            titulo.textContent = "Conta criada com sucesso!"; subtitulo.textContent = "Seu e-mail foi confirmado.";
+            mensagem.textContent = d.mensagem; setTimeout(() => location.href = "login.html", 1500);
+        });
+    };
+    reenviar.onclick = async () => {
+        await executar(reenviar, async () => {
+            mensagem.textContent = "Reenviando código...";
+            const d = await enviar("reenviar-codigo", { id });
+            mensagem.textContent = d.mensagem; codigo.value = ""; codigo.focus();
+        });
+        contagem();
+    };
+    voltar.onclick = () => {
+        clearInterval(timer); id = null; formConfirmacao.hidden = true; formCadastro.hidden = false;
+        titulo.textContent = "Crie sua conta!"; subtitulo.textContent = "Cadastre-se para aproveitar nossos doces.";
+        mensagem.textContent = ""; document.getElementById("email").focus();
     };
 }
-
 
 // ========================================
 // LOGIN COM COOKIES

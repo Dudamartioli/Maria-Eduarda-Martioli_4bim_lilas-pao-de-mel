@@ -53,7 +53,49 @@
             proximo();
         });
     }
+    // Notificações discretas, sem bloquear a interação com a página.
+    let temporizadorToast;
+    function toast(texto, titulo = "Aviso da Lila's") {
+        let area = document.getElementById('lilasToastArea');
+        if (!area) {
+            area = document.createElement('div');
+            area.id = 'lilasToastArea';
+            area.className = 'lilas-toast-area';
+            area.setAttribute('role', 'status');
+            area.setAttribute('aria-live', 'polite');
+            document.body.appendChild(area);
+        }
+        clearTimeout(temporizadorToast);
+        area.replaceChildren();
+        const aviso = document.createElement('div');
+        aviso.className = 'lilas-toast';
+        const icone = document.createElement('span');
+        icone.className = 'lilas-toast-icone';
+        icone.textContent = '🍯';
+        icone.setAttribute('aria-hidden', 'true');
+        const conteudo = document.createElement('div');
+        const cabecalho = document.createElement('strong');
+        cabecalho.textContent = titulo;
+        const mensagem = document.createElement('p');
+        mensagem.textContent = texto;
+        conteudo.append(cabecalho, mensagem);
+        const fechar = document.createElement('button');
+        fechar.type = 'button';
+        fechar.className = 'lilas-toast-fechar';
+        fechar.textContent = '×';
+        fechar.setAttribute('aria-label', 'Fechar aviso');
+        function remover() {
+            clearTimeout(temporizadorToast);
+            aviso.classList.add('lilas-toast-saindo');
+            setTimeout(() => aviso.remove(), 280);
+        }
+        fechar.addEventListener('click', remover);
+        aviso.append(icone, conteudo, fechar);
+        area.appendChild(aviso);
+        temporizadorToast = setTimeout(remover, 5000);
+    }
     window.LilaAvisos = {
+        toast,
         alerta: function (texto, titulo) { return solicitar(titulo || "Aviso da Lila's", texto, false); },
         confirmar: function (texto, titulo) { return solicitar(titulo || "Confirmação da Lila's", texto, true); },
         perguntar: function (texto, titulo, placeholder, valorInicial) { return solicitar(titulo || "Informação da Lila's", texto, false, true, placeholder, valorInicial); }

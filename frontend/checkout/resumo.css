@@ -1,4 +1,3 @@
-
 /* =====================================================
    LILA'S - RESUMO DO PEDIDO
    Amarelo mel + marrom chocolate + efeitos 3D
@@ -6,51 +5,33 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap");
 
-
-/* =====================================================
-   CORES E EFEITOS DA LILA'S
-   ===================================================== */
-
 :root {
     --base: #FFE49A;
     --mel: #E08A2E;
     --doce-de-leite: #9A4F0E;
     --chocolate: #5C3A2E;
     --cafe: #3F2418;
-
     --creme: #FFF3D1;
     --marrom-claro: #79553C;
-
     --sombra: rgba(185, 115, 25, .32);
     --luz: rgba(255, 251, 228, .95);
-
     --relevo:
         6px 6px 14px var(--sombra),
         -6px -6px 14px var(--luz);
-
     --afundado:
         inset 5px 5px 11px var(--sombra),
         inset -5px -5px 11px var(--luz);
-
     --botao-fundo:
         linear-gradient(150deg, #7B4F3D, #4A2D22);
-
     --botao-sombra:
         0 10px 18px -6px rgba(63, 36, 24, .55),
         inset 0 1px 0 rgba(255, 255, 255, .28),
         inset 0 -2px 0 rgba(0, 0, 0, .22);
-
     --botao-brilho:
         0 10px 22px -6px rgba(224, 138, 46, .75),
         0 0 0 4px rgba(224, 138, 46, .28);
-
     --fonte: "Jost", "Segoe UI", sans-serif;
 }
-
-
-/* =====================================================
-   CONFIGURAÇÕES GERAIS
-   ===================================================== */
 
 *,
 *::before,
@@ -65,98 +46,58 @@ html {
 body {
     min-height: 100vh;
     margin: 0;
-
     background: var(--base);
     color: var(--cafe);
-
     font-family: var(--fonte);
     line-height: 1.5;
 }
 
-/* Mantém ocultos os elementos controlados pelo JS */
 [hidden] {
     display: none !important;
 }
 
-
-/* =====================================================
-   CABEÇALHO
-   ===================================================== */
-
 .cabecalho {
-    padding: 35px 20px 20px;
-
+    padding: 32px 20px 20px;
     text-align: center;
 }
 
-.cabecalho h1 {
-    margin: 0 0 5px;
-
-    color: var(--chocolate);
-
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 700;
+.logo-cabecalho {
+    width: min(460px, 82vw);
+    max-height: 110px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
 }
 
 .cabecalho p {
     margin: 0;
-
     color: var(--doce-de-leite);
-
-    font-size: .95rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: .04em;
 }
 
-
-/* =====================================================
-   CONTAINER PRINCIPAL
-   ===================================================== */
-
 .container {
-    width: min(850px, 100%);
-
+    width: min(1180px, 100%);
     margin: 0 auto;
-    padding: 15px 20px 55px;
+    padding: 15px 24px 60px;
 }
-
-
-/* =====================================================
-   CARTÃO PRINCIPAL
-   ===================================================== */
 
 .cartao {
     overflow: hidden;
-
-    border-radius: 30px;
-
+    border-radius: 32px;
     background: var(--base);
-
     box-shadow: var(--relevo);
 }
-
-
-/* =====================================================
-   TOPO - PEDIDO REGISTRADO
-   ===================================================== */
 
 .topo {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     gap: 12px;
-
-    padding: 35px 30px;
-
-    background: linear-gradient(
-        145deg,
-        #754A35,
-        #4A2D22
-    );
-
+    padding: 40px 34px;
+    background: linear-gradient(145deg, #754A35, #4A2D22);
     color: var(--creme);
-
     text-align: center;
 }
 
@@ -164,20 +105,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: 68px;
-    height: 68px;
-
+    width: 74px;
+    height: 74px;
     margin-bottom: 5px;
-
     border-radius: 50%;
-
     background: var(--base);
     color: var(--chocolate);
-
-    font-size: 2rem;
+    font-size: 2.15rem;
     font-weight: 700;
-
     box-shadow:
         4px 6px 14px rgba(0, 0, 0, .22),
         inset 0 1px 0 rgba(255, 255, 255, .5);
@@ -185,64 +120,39 @@ body {
 
 .topo h2 {
     margin: 0;
-
     color: var(--base);
-
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
     font-weight: 700;
 }
 
 .topo p {
-    max-width: 550px;
-
+    max-width: 620px;
     margin: 0;
-
     color: var(--creme);
-
-    font-size: .95rem;
+    font-size: 1rem;
     line-height: 1.7;
 }
-
-
-/* =====================================================
-   STATUS DO PEDIDO
-   ===================================================== */
 
 .status {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     max-width: 100%;
-
     margin-top: 10px;
-    padding: 10px 22px;
-
+    padding: 11px 24px;
     border-radius: 999px;
-
     background: var(--base);
     color: var(--chocolate);
-
-    font-size: .9rem;
+    font-size: .96rem;
     font-weight: 700;
-
     text-align: center;
-
-    box-shadow:
-        3px 4px 10px rgba(0, 0, 0, .18);
+    box-shadow: 3px 4px 10px rgba(0, 0, 0, .18);
 }
-
-
-/* =====================================================
-   MENSAGENS DO JAVASCRIPT
-   ===================================================== */
 
 #mensagem {
     margin: 0;
-    padding: 0 30px;
-
+    padding: 0 34px;
     color: var(--doce-de-leite);
-
     font-size: .95rem;
     font-weight: 600;
     text-align: center;
@@ -256,162 +166,170 @@ body {
     display: none;
 }
 
-
-/* =====================================================
-   CONTEÚDO DO PEDIDO
-   ===================================================== */
-
 #conteudo {
-    padding: 30px 35px 35px;
+    padding: 34px;
 }
 
-/* Títulos das seções */
+.resumo-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.bloco {
+    padding: 24px;
+    border-radius: 24px;
+    background: rgba(255, 243, 209, .38);
+    box-shadow: inset 0 0 0 1px rgba(92, 58, 46, .08);
+}
+
+.bloco-largo {
+    grid-column: 1 / -1;
+}
+
 #conteudo h3 {
-    margin: 28px 0 16px;
-
+    margin: 0 0 18px;
     padding-left: 14px;
-
     border-left: 5px solid var(--chocolate);
-
     color: var(--chocolate);
-
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 700;
 }
-
-#conteudo h3:first-child {
-    margin-top: 0;
-}
-
-
-/* =====================================================
-   LINHAS DE INFORMAÇÕES
-   ===================================================== */
 
 .linha {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     gap: 20px;
-
-    padding: 13px 16px;
-    margin-bottom: 10px;
-
-    border-radius: 14px;
-
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 16px;
     background: var(--base);
-
     box-shadow: var(--afundado);
+}
+
+.linha:last-child {
+    margin-bottom: 0;
 }
 
 .linha span {
     flex-shrink: 0;
-
+    max-width: 52%;
     color: var(--marrom-claro);
-
-    font-size: .92rem;
+    font-size: .93rem;
 }
 
 .linha strong {
     color: var(--chocolate);
-
-    font-size: .95rem;
+    font-size: .97rem;
     font-weight: 700;
-
     text-align: right;
     overflow-wrap: anywhere;
 }
 
-
-/* =====================================================
-   LISTA DE PRODUTOS
-   ===================================================== */
+.linha-endereco strong {
+    max-width: 60%;
+}
 
 #listaProdutos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.produto {
     display: flex;
     flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(92, 58, 46, .12);
+    border-radius: 18px;
+    background: var(--creme);
+    color: var(--chocolate);
+    box-shadow: 3px 4px 10px rgba(185, 115, 25, .12);
+}
 
+.produto-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.produto-cabecalho strong {
+    font-size: 1rem;
+    color: var(--chocolate);
+}
+
+.produto-quantidade {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(224, 138, 46, .14);
+    color: var(--doce-de-leite);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.produto-infos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
-/* Cada produto renderizado pelo resumo.js */
-#listaProdutos > * {
-    padding: 15px 18px;
-
-    border: 1px solid rgba(92, 58, 46, .12);
-    border-radius: 17px;
-
-    background: var(--creme);
-
-    color: var(--chocolate);
-
-    box-shadow:
-        3px 4px 10px rgba(185, 115, 25, .12);
+.info-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
-#listaProdutos strong {
-    color: var(--chocolate);
+.info-produto span {
+    color: var(--marrom-claro);
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
 }
 
-
-/* =====================================================
-   TOTAL DO PEDIDO
-   ===================================================== */
+.info-produto small {
+    color: var(--chocolate);
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
 
 .linha.total {
     align-items: center;
-
     margin-top: 18px;
     padding: 18px 22px;
-
     border-radius: 18px;
-
-    background: linear-gradient(
-        145deg,
-        #754A35,
-        #4A2D22
-    );
-
-    box-shadow:
-        4px 6px 14px rgba(63, 36, 24, .25);
+    background: linear-gradient(145deg, #754A35, #4A2D22);
+    box-shadow: 4px 6px 14px rgba(63, 36, 24, .25);
 }
 
 .linha.total span {
     color: var(--creme);
-
     font-size: 1.05rem;
     font-weight: 700;
 }
 
 .linha.total strong {
     color: var(--base);
-
     font-size: 1.5rem;
     font-weight: 700;
 }
 
-
-/* =====================================================
-   STATUS DO COMPROVANTE
-   ===================================================== */
-
 #comprovanteStatus {
-    margin: 20px 0;
-
-    padding: 14px 18px;
-
+    margin: 0 0 18px;
+    padding: 16px 18px;
     border-radius: 16px;
-
     background: var(--creme);
     color: var(--chocolate);
-
-    font-size: .9rem;
+    font-size: .92rem;
     font-weight: 600;
     line-height: 1.6;
-
     text-align: center;
-
     box-shadow: var(--relevo);
 }
 
@@ -419,85 +337,53 @@ body {
     display: none;
 }
 
-
-/* =====================================================
-   AVISO DE CONFERÊNCIA DO PIX
-   ===================================================== */
-
 .aviso {
-    margin-top: 25px;
+    margin-top: 0;
     padding: 22px 25px;
-
     border-left: 5px solid var(--mel);
     border-radius: 18px;
-
     background: #F3D68E;
-
-    box-shadow:
-        4px 5px 12px rgba(185, 115, 25, .16);
+    box-shadow: 4px 5px 12px rgba(185, 115, 25, .16);
 }
 
 .aviso strong {
     display: block;
-
     margin-bottom: 8px;
-
     color: var(--chocolate);
-
     font-size: 1.05rem;
 }
 
 .aviso p {
     margin: 0;
-
     color: var(--marrom-claro);
-
     font-size: .9rem;
     line-height: 1.7;
 }
-
-
-/* =====================================================
-   BOTÃO VOLTAR PARA A LOJA
-   ===================================================== */
 
 .botao {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: min(380px, 100%);
-
-    margin: 30px auto 0;
-    padding: 15px 25px;
-
+    width: min(420px, 100%);
+    margin: 34px auto 0;
+    padding: 16px 25px;
     border: none;
     border-radius: 999px;
-
     background: var(--botao-fundo);
     color: var(--base);
-
     font-family: var(--fonte);
     font-size: 1rem;
     font-weight: 600;
-
     text-align: center;
     text-decoration: none;
-
     box-shadow: var(--botao-sombra);
-
     cursor: pointer;
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .botao:hover {
     transform: translateY(-3px);
-
     color: #FFFFFF;
-
     box-shadow: var(--botao-brilho);
 }
 
@@ -506,35 +392,48 @@ body {
     outline-offset: 4px;
 }
 
+@media (max-width: 960px) {
+    .container {
+        width: min(920px, 100%);
+    }
 
-/* =====================================================
-   RESPONSIVIDADE - TABLETS
-   ===================================================== */
+    .resumo-grade,
+    #listaProdutos,
+    .produto-infos {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 768px) {
-
     .container {
         padding: 15px 18px 40px;
     }
 
-    #conteudo {
-        padding: 25px;
+    .topo {
+        padding: 32px 22px;
     }
 
-    .topo {
-        padding: 30px 22px;
+    #conteudo {
+        padding: 26px;
+    }
+
+    .bloco {
+        padding: 20px;
     }
 }
 
-
-/* =====================================================
-   RESPONSIVIDADE - CELULARES
-   ===================================================== */
-
 @media (max-width: 550px) {
-
     .cabecalho {
         padding: 25px 15px 15px;
+    }
+
+    .logo-cabecalho {
+        width: min(320px, 86vw);
+        max-height: 84px;
+    }
+
+    .cabecalho p {
+        font-size: .92rem;
     }
 
     .container {
@@ -552,7 +451,6 @@ body {
     .icone {
         width: 58px;
         height: 58px;
-
         font-size: 1.7rem;
     }
 
@@ -561,7 +459,12 @@ body {
     }
 
     #conteudo {
-        padding: 22px 16px;
+        padding: 18px 14px 22px;
+    }
+
+    .bloco {
+        padding: 16px;
+        border-radius: 20px;
     }
 
     #conteudo h3 {
@@ -569,13 +472,23 @@ body {
     }
 
     .linha {
-        gap: 12px;
+        flex-direction: column;
+        gap: 8px;
         padding: 12px;
     }
 
     .linha span,
-    .linha strong {
-        font-size: .85rem;
+    .linha strong,
+    .produto-cabecalho strong,
+    .info-produto small {
+        font-size: .88rem;
+    }
+
+    .linha span,
+    .linha strong,
+    .linha-endereco strong {
+        max-width: 100%;
+        text-align: left;
     }
 
     .linha.total {
@@ -584,6 +497,20 @@ body {
 
     .linha.total strong {
         font-size: 1.25rem;
+    }
+
+    .produto {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .produto-cabecalho {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .produto-quantidade {
+        align-self: flex-start;
     }
 
     .aviso {
@@ -595,16 +522,42 @@ body {
     }
 }
 
-
-/* =====================================================
-   ACESSIBILIDADE
-   ===================================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         transition: none !important;
     }
 }
+
+/* Alinha o subtotal com a quantidade do produto. */
+@media (min-width: 551px) {
+    .produto-infos {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .produto-infos .info-produto:last-child {
+        text-align: right;
+        align-items: flex-end;
+        justify-self: end;
+    }
+}
+@media (max-width: 550px) {
+    .produto-cabecalho {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .produto-infos {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .produto-infos .info-produto:last-child {
+        text-align: right;
+        align-items: flex-end;
+    }
+}
+
+/* Ações finais do resumo */
+.acoes-resumo { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:34px; }
+.acoes-resumo .botao { margin:0; width:min(420px,100%); flex:1 1 280px; }
+.acoes-resumo .botao-recibo { background:var(--creme); color:var(--chocolate); border:1px solid rgba(92,58,46,.2); }
+.botao-recibo:disabled { opacity:.65; cursor:wait; transform:none; }
+@media(max-width:550px){ .acoes-resumo .botao { flex:1 1 100%; } }

@@ -626,4 +626,41 @@ router.get("/meus-pedidos", verificarAutenticacao, async (req, res) => {
     }
 });
 
+// Envio sob solicitação: o destinatário e os valores vêm do banco.
+const { enviarEmailRecibo } = require('../services/emailService');
+const { montarRecibo } = require('../services/reciboEmail');
+const limiteRecibos = new Map();
+router.post('/pedidos/:id/recibo-email', verificarAutenticacao, async (req,res) => {
+    const id = Number(req.params.id);
+    const usuario = req.usuario.id_usuario;
+    if (!Number.isSafeInteger(id) || id <= 0) return res.status(400).json({sucesso:false,mensagem:'Pedido inválido.'});
+    const chave = String(usuario);
+    const agora = Date.now();
+    for (const [k,v] of limiteRecibos) if (!v.enviando && v.ate <= agora) limiteRecibos.delete(k);
+    if (limiteRecibos.has(chave)) return res.status(429).json({sucesso:false,mensagem:'Aguarde um minuto antes de solicitar outro e-mail.'});
+    limiteRecibos.set(chave,{enviando:true,ate:agora+60000});
+    let enviado = false;
+    try {
+        const resultado = await pool.query(`SELECT p.*, p.data_desejada::text AS data_texto, u.nome AS cliente_nome, u.email AS cliente_email
+            FROM pedido_encomenda p JOIN usuario u ON u.id_usuario=p.id_usuario
+            WHERE p.id_pedido=$1 AND p.id_usuario=$2 AND (p.pix_copia_cola IS NULL OR p.pagamento_finalizado_em IS NOT NULL OR p.status <> 'Aguardando pagamento' OR p.pagamento_status='Confirmado')`,[id,usuario]);
+        const pedido = resultado.rows[0];
+        if (!pedido) return res.status(404).json({sucesso:false,mensagem:'Pedido não encontrado ou ainda não finalizado.'});
+        if (!pedido.cliente_email) return res.status(400).json({sucesso:false,mensagem:'Não há e-mail cadastrado para este pedido.'});
+        const itens = await pool.query(`SELECT i.quantidade,i.subtotal,pr.nome_produto AS produto_nome,s.nome_sabor AS sabor_nome
+            FROM item_encomenda i JOIN produto pr ON pr.id_produto=i.id_produto LEFT JOIN sabor s ON s.id_sabor=pr.id_sabor
+            WHERE i.id_pedido=$1 ORDER BY i.id_item`,[id]);
+        const documento = montarRecibo(pedido,itens.rows);
+        await enviarEmailRecibo(pedido.cliente_email,documento);
+        enviado = true;
+        return res.json({sucesso:true,mensagem:(documento.pago?'Recibo de pagamento':'Resumo da encomenda')+' enviado ao seu e-mail cadastrado.'});
+    } catch(erro) {
+        console.error('Erro ao enviar documento do pedido:',erro.code || erro.name);
+        return res.status(500).json({sucesso:false,mensagem:'Não foi possível enviar o e-mail. Tente novamente.'});
+    } finally {
+        // Também limita tentativas que falham, para evitar sobrecarga.
+        limiteRecibos.set(chave,{enviando:false,ate:Date.now()+(enviado?60000:15000)});
+    }
+});
+
 module.exports = router;

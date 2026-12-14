@@ -1,11 +1,9 @@
-
 // =============================================
 // RESUMO DO PEDIDO - LILA'S
 // =============================================
 
 const API_RESUMO = "http://localhost:3001";
 
-// Recuperar ID enviado na URL.
 const parametros = new URLSearchParams(
     window.location.search
 );
@@ -14,11 +12,9 @@ const idPedido = Number(
     parametros.get("id")
 );
 
-// Buscar elemento pelo ID.
 const elemento = id =>
     document.getElementById(id);
 
-// Formatar valores em reais.
 function moeda(numero) {
     return Number(numero).toLocaleString(
         "pt-BR",
@@ -29,7 +25,6 @@ function moeda(numero) {
     );
 }
 
-// Formatar data sem alterar o fuso horário.
 function formatarData(data) {
 
     if (!data) return "Não informada";
@@ -47,7 +42,22 @@ function formatarData(data) {
     ].join("/");
 }
 
-// Criar linhas de produtos com segurança.
+function criarInfoProduto(rotulo, valor) {
+
+    const info = document.createElement("div");
+    info.className = "info-produto";
+
+    const titulo = document.createElement("span");
+    titulo.textContent = rotulo;
+
+    const conteudo = document.createElement("small");
+    conteudo.textContent = valor;
+
+    info.append(titulo, conteudo);
+
+    return info;
+}
+
 function mostrarProdutos(itens) {
 
     const lista = elemento("listaProdutos");
@@ -56,35 +66,40 @@ function mostrarProdutos(itens) {
 
     for (const item of itens) {
 
-        const div = document.createElement("div");
-        div.className = "produto";
+        const card = document.createElement("div");
+        card.className = "produto";
+
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "produto-cabecalho";
 
         const nome = document.createElement("strong");
+        nome.textContent = item.produto_nome;
 
-        nome.textContent =
-            `${item.quantidade}× ${item.produto_nome}`;
+        const quantidade = document.createElement("span");
+        quantidade.className = "produto-quantidade";
+        quantidade.textContent = `${item.quantidade} unidade${item.quantidade > 1 ? 's' : ''}`;
 
-        const detalhe = document.createElement("small");
+        cabecalho.append(nome, quantidade);
 
-        detalhe.textContent =
-            item.sabor_nome
-                ? `Sabor: ${item.sabor_nome}`
-                : "Sabor não informado";
+        const infos = document.createElement("div");
+        infos.className = "produto-infos";
 
-        const preco = document.createElement("small");
+        infos.append(
+            criarInfoProduto(
+                "Sabor",
+                item.sabor_nome || "Não informado"
+            ),
+            criarInfoProduto(
+                "Subtotal",
+                moeda(item.subtotal)
+            )
+        );
 
-        preco.textContent =
-            "Subtotal: " + moeda(item.subtotal);
+        card.append(cabecalho, infos);
 
-        div.append(nome, detalhe, preco);
-
-        lista.append(div);
+        lista.append(card);
     }
 }
-
-// =============================================
-// CARREGAR DADOS REAIS DO POSTGRESQL
-// =============================================
 
 async function carregarResumo() {
 
@@ -128,7 +143,6 @@ async function carregarResumo() {
 
         const pedido = dados.pedido;
 
-        // Dados principais.
         elemento("numeroPedido").textContent =
             "#" + pedido.id_pedido;
 
@@ -138,10 +152,8 @@ async function carregarResumo() {
         elemento("status").textContent =
             pedido.status;
 
-        // Produtos.
         mostrarProdutos(pedido.itens || []);
 
-        // Modalidade.
         const entrega =
             pedido.modalidade === "entrega";
 
@@ -155,7 +167,6 @@ async function carregarResumo() {
             String(pedido.horario_desejado || "")
                 .slice(0, 5) || "Não informado";
 
-        // Endereço somente para entrega.
         if (entrega) {
 
             elemento("areaEndereco").hidden = false;
@@ -171,9 +182,11 @@ async function carregarResumo() {
 
             elemento("enderecoPedido").textContent =
                 endereco || "Não informado";
+        } else {
+            elemento("areaEndereco").hidden = true;
+            elemento("enderecoPedido").textContent = "";
         }
 
-        // Valores do banco.
         elemento("subtotal").textContent =
             moeda(pedido.subtotal);
 
@@ -186,12 +199,14 @@ async function carregarResumo() {
         elemento("total").textContent =
             moeda(pedido.total);
 
-        // Comprovante.
         elemento("comprovanteStatus").textContent =
             pedido.comprovante_enviado
                 ? "✓ Comprovante recebido para conferência."
                 : "Nenhum comprovante anexado.";
 
+        const acoesResumo = elemento('acoesResumo');
+        acoesResumo.querySelector('.botao-recibo')?.remove();
+        acoesResumo.prepend(criarBotaoRecibo(idPedido,pedido.pagamento_status,pedido.status));
         elemento("conteudo").hidden = false;
 
         elemento("mensagem").textContent = "";

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -10,12 +9,15 @@
     <title>Resumo do Pedido | Lila's</title>
 
     <link rel="stylesheet" href="resumo.css">
+    <link rel="stylesheet" href="../alertas/lilas-alertas.css">
 </head>
 
 <body>
 
     <header class="cabecalho">
-        <h1>Lila's – Pão de Mel 🍯</h1>
+        <img src="../imagens/Logo.png"
+             alt="Logo da Lila's Pão de Mel"
+             class="logo-cabecalho">
         <p>Resumo da sua encomenda</p>
     </header>
 
@@ -43,85 +45,98 @@
 
             <div id="conteudo" hidden>
 
-                <h3>Dados do pedido</h3>
+                <div class="resumo-grade">
+                    <section class="bloco bloco-dados">
+                        <h3>Dados do pedido</h3>
 
-                <div class="linha">
-                    <span>Número</span>
-                    <strong id="numeroPedido"></strong>
+                        <div class="linha">
+                            <span>Número</span>
+                            <strong id="numeroPedido"></strong>
+                        </div>
+
+                        <div class="linha">
+                            <span>Cliente</span>
+                            <strong id="nomeCliente"></strong>
+                        </div>
+                    </section>
+
+                    <section class="bloco bloco-entrega">
+                        <h3>Entrega ou retirada</h3>
+
+                        <div class="linha">
+                            <span>Modalidade</span>
+                            <strong id="modalidade"></strong>
+                        </div>
+
+                        <div class="linha">
+                            <span>Data</span>
+                            <strong id="dataPedido"></strong>
+                        </div>
+
+                        <div class="linha">
+                            <span>Horário previsto de retirada ou entrega</span>
+                            <strong id="horarioPedido"></strong>
+                        </div>
+
+                        <div id="areaEndereco" hidden>
+                            <div class="linha linha-endereco">
+                                <span>Endereço</span>
+                                <strong id="enderecoPedido"></strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="bloco bloco-produtos bloco-largo">
+                        <h3>Produtos</h3>
+
+                        <div id="listaProdutos"></div>
+                    </section>
+
+                    <section class="bloco bloco-valores">
+                        <h3>Valores</h3>
+
+                        <div class="linha">
+                            <span>Subtotal</span>
+                            <strong id="subtotal"></strong>
+                        </div>
+
+                        <div class="linha">
+                            <span>Desconto</span>
+                            <strong id="desconto"></strong>
+                        </div>
+
+                        <div class="linha">
+                            <span>Frete</span>
+                            <strong id="frete"></strong>
+                        </div>
+
+                        <div class="linha total">
+                            <span>Total</span>
+                            <strong id="total"></strong>
+                        </div>
+                    </section>
+
+                    <section class="bloco bloco-infos-pagamento">
+                        <h3>Pagamento e confirmação</h3>
+
+                        <p id="comprovanteStatus"></p>
+
+                        <div class="aviso">
+                            <strong>⏳ Aguardando conferência</strong>
+                            <p>
+                                A finalização não confirma
+                                automaticamente o Pix.
+                                A administradora verificará
+                                o recebimento antes de confirmar
+                                sua encomenda.
+                            </p>
+                        </div>
+                    </section>
                 </div>
 
-                <div class="linha">
-                    <span>Cliente</span>
-                    <strong id="nomeCliente"></strong>
+                <div class="acoes-resumo" id="acoesResumo">
+                    <a href="../menu/menu.html" class="botao">Voltar para a loja</a>
                 </div>
-
-                <h3>Produtos</h3>
-
-                <div id="listaProdutos"></div>
-
-                <h3>Entrega ou retirada</h3>
-
-                <div class="linha">
-                    <span>Modalidade</span>
-                    <strong id="modalidade"></strong>
-                </div>
-
-                <div class="linha">
-                    <span>Data</span>
-                    <strong id="dataPedido"></strong>
-                </div>
-
-                <div class="linha">
-                    <span>Horário previsto de retirada ou entrega</span>
-                    <strong id="horarioPedido"></strong>
-                </div>
-
-                <div id="areaEndereco" hidden>
-                    <div class="linha">
-                        <span>Endereço</span>
-                        <strong id="enderecoPedido"></strong>
-                    </div>
-                </div>
-
-                <h3>Valores</h3>
-
-                <div class="linha">
-                    <span>Subtotal</span>
-                    <strong id="subtotal"></strong>
-                </div>
-
-                <div class="linha">
-                    <span>Desconto</span>
-                    <strong id="desconto"></strong>
-                </div>
-
-                <div class="linha">
-                    <span>Frete</span>
-                    <strong id="frete"></strong>
-                </div>
-
-                <div class="linha total">
-                    <span>Total</span>
-                    <strong id="total"></strong>
-                </div>
-
-                <p id="comprovanteStatus"></p>
-
-                <div class="aviso">
-                    <strong>⏳ Aguardando conferência</strong>
-                    <p>
-                        A finalização não confirma
-                        automaticamente o Pix.
-                        A administradora verificará
-                        o recebimento antes de confirmar
-                        sua encomenda.
-                    </p>
-                </div>
-
-                <a href="../menu/menu.html"
-                   class="botao">
-                    Voltar para a loja
-                </a>
 
             </div>
 
@@ -129,6 +144,8 @@
 
     </main>
 
+    <script src="../alertas/lilas-alertas.js"></script>
+    <script src="recibo-email.js"></script>
     <script src="resumo.js"></script>
 
 </body>

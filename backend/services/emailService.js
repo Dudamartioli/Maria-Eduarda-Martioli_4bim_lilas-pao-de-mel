@@ -44,8 +44,17 @@ const enviarEmailCadastro = async (email, codigo) => {
     });
 };
 
+async function enviarEmailRecibo(email, documento) {
+    const resultado = await transportador.sendMail({
+        from: {name: "Lila's Pão de Mel", address: process.env.EMAIL_USUARIO},
+        to: email, subject: documento.subject, html: documento.html, text: documento.text
+    });
+    if (!resultado.accepted || !resultado.accepted.length) throw new Error('E-mail não aceito pelo servidor.');
+}
+
 // Exporta a função
 module.exports = {
     enviarEmailRecuperacao,
-    enviarEmailCadastro
+    enviarEmailCadastro,
+    enviarEmailRecibo
 };

@@ -920,3 +920,6 @@ main > .subtitulo {
         text-align: center;
     }
 }
+
+#listaPedidos .acoes .botao-recibo { font:inherit; font-weight:600; border:1px solid rgba(92,58,46,.2); cursor:pointer; }
+#listaPedidos .acoes .botao-recibo:disabled { opacity:.65; cursor:wait; transform:none; }

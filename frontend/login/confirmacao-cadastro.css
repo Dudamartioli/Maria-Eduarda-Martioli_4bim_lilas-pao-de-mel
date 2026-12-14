@@ -1,0 +1,77 @@
+/* Exclusivo da etapa de confirmação de cadastro do Lila’s. */
+.cadastroLilas .acoesConfirmacao { display: none; }
+.cadastroLilas .navegacaoCadastro { display: contents; }
+.cadastroLilas:not(:has(#formConfirmacao:not([hidden]))) .navegacaoCadastro > p { margin-top: 13px; margin-bottom: 5px; }
+
+.cadastroLilas:has(#formConfirmacao:not([hidden])) #mensagem:not(:empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 9px 12px;
+    border: 1px solid #D6AA65;
+    border-radius: 12px;
+    background: #FFF3D1;
+    color: #5C3A2E;
+    box-shadow: 2px 3px 7px rgba(92,58,46,.10);
+    line-height: 1.4;
+}
+.cadastroLilas:has(#formConfirmacao:not([hidden])) #mensagem:not(:empty)::before {
+    content: "i";
+    display: grid;
+    place-items: center;
+    flex: 0 0 18px;
+    height: 18px;
+    border: 1px solid #A77B43;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+.cadastroLilas:has(#formConfirmacao:not([hidden])) .acoesConfirmacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 14px 0 12px;
+}
+.cadastroLilas .acoesConfirmacao button.acaoCodigo {
+    margin: 0;
+    min-height: 42px;
+    padding: 8px 6px;
+    border: 1px solid rgba(92,58,46,.24);
+    border-radius: 14px;
+    background: #FFF3D1;
+    color: #5C3A2E;
+    box-shadow: 2px 3px 6px rgba(92,58,46,.14);
+    font-size: 12px;
+    line-height: 1.35;
+}
+.cadastroLilas .acoesConfirmacao button.acaoCodigo:hover:not(:disabled) {
+    background: #FFE49A;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+.cadastroLilas .acoesConfirmacao button.acaoCodigo:disabled {
+    opacity: .65;
+    box-shadow: none;
+    text-decoration: none;
+}
+.cadastroLilas:has(#formConfirmacao:not([hidden])) .navegacaoCadastro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+    border-top: 1px solid rgba(92,58,46,.19);
+    padding-top: 10px;
+}
+.cadastroLilas:has(#formConfirmacao:not([hidden])) .navegacaoCadastro p { margin: 0; font-size: 12px; }
+.cadastroLilas:has(#formConfirmacao:not([hidden])) .navegacaoCadastro a { font-size: 12px; }
+.cadastroLilas:has(#formConfirmacao:not([hidden])) .navegacaoCadastro > a { border-left: 1px solid rgba(92,58,46,.19); border-radius: 0; padding-left: 10px; }
+@media (max-width: 380px) {
+    .cadastroLilas:has(#formConfirmacao:not([hidden])) .acoesConfirmacao { grid-template-columns: 1fr; }
+    .cadastroLilas:has(#formConfirmacao:not([hidden])) .navegacaoCadastro > a { border-left: 0; padding-left: 6px; }
+}
+@media (max-height: 750px) {
+    .cadastroLilas:not(:has(#formConfirmacao:not([hidden]))) .navegacaoCadastro > p { margin-top: 8px; }
+}

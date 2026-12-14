@@ -303,6 +303,7 @@ function desenharPedido(p) {
         }
     }
 
+    acoes.append(criarBotaoRecibo(p.id_pedido,p.pagamento_status,p.status));
     card.append(acoes);
 
     return card;

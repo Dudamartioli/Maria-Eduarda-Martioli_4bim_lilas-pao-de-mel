@@ -12,6 +12,7 @@
 
     <!-- Arquivo CSS -->
     <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="confirmacao-cadastro.css">
     <link rel="stylesheet" href="../alertas/lilas-alertas.css">
     <script src="../alertas/lilas-alertas.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
     <main class="containerLogin">
 
         <!-- Área de cadastro -->
-        <section class="cartaoLogin">
+        <section class="cartaoLogin cadastroLilas">
 
         <!-- Logo da Lila's -->
             <img src="imagens/logo.png"
@@ -90,13 +91,17 @@
                 <input id="codigoCadastro" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
                 <p class="validadeCodigo">O código é válido por 10 minutos.</p>
                 <button type="submit">Confirmar e criar minha conta</button>
-                <button type="button" id="reenviarCodigo" class="acaoCodigo">Reenviar código</button>
-                <button type="button" id="voltarCadastro" class="acaoCodigo">Voltar e corrigir os dados</button>
             </form>
 
             <!-- Mensagem de retorno -->
             <p id="mensagem" role="status" aria-live="polite"></p>
 
+            <div class="acoesConfirmacao">
+                <button type="button" form="formConfirmacao" id="reenviarCodigo" class="acaoCodigo">Reenviar código</button>
+                <button type="button" form="formConfirmacao" id="voltarCadastro" class="acaoCodigo">Voltar e corrigir os dados</button>
+            </div>
+
+            <div class="navegacaoCadastro">
             <p>
                 Já possui uma conta?
                 <a href="login.html">Fazer login</a>
@@ -105,6 +110,7 @@
             <a href="../menu/menu.html">
                 Voltar para a loja
             </a>
+            </div>
 
         </section>
 
